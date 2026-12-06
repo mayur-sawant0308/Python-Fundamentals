@@ -1,0 +1,47 @@
+=== TASK 1: Prerequisite and clash report ===
+
+Asha: completed={CS101, CS102, MA101}
+  CS201: OK
+  CS202: OK
+  MA201: OK
+
+Bilal: completed={CS101}
+  CS201: MISSING PREREQS  missing: {CS102}
+  CS202: OK
+  EL101: OK
+  CLASH in Tue-09: {CS201, EL101}
+
+Chen: completed={CS101, CS102, CS201, CS202}
+  CS301: OK
+  EL101: OK
+  MA101: OK
+
+Divya: completed={}
+  CS101: OK
+  CS202: MISSING PREREQS  missing: {CS101}
+  MA101: OK
+
+Esha: completed={CS101, CS102, CS201, CS202, MA101, MA201}
+  CS301: OK
+  EL101: OK
+
+--- Pairwise comparison: Asha vs Bilal ---
+  both (intersection): {CS201, CS202}
+  exactly one (symmetric diff): {EL101, MA201}
+  only first (difference): {MA201}
+  either (union): {CS201, CS202, EL101, MA201}
+
+=== TASK 2: List with duplicates -> set ===
+List : ['CS101', 'MA101', 'CS101', 'CS201', 'MA101', 'CS101'] | length 6
+Set  : {CS101, CS201, MA101} | length 3
+Lost : counts -> {'MA101': 2, 'CS101': 3} ; original order and positions
+
+=== TASK 3: Degree requirement (subset / superset) ===
+Core = {CS101, CS102, CS201, MA101}
+Asha: {'core <= completed (issubset)': False, 'completed >= core (issuperset)': False, 'still needed (core - completed)': '{CS201}'}
+Bilal: {'core <= completed (issubset)': False, 'completed >= core (issuperset)': False, 'still needed (core - completed)': '{CS102, CS201, MA101}'}
+Chen: {'core <= completed (issubset)': False, 'completed >= core (issuperset)': False, 'still needed (core - completed)': '{MA101}'}
+Divya: {'core <= completed (issubset)': False, 'completed >= core (issuperset)': False, 'still needed (core - completed)': '{CS101, CS102, CS201, MA101}'}
+Esha: {'core <= completed (issubset)': True, 'completed >= core (issuperset)': True, 'still needed (core - completed)': '{}'}
+
+Wrote report.html (responsive web view of the results)
